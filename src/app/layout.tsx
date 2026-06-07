@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   keywords: ["AI Engineer", "Data Science", "RAG", "LLM", "Creative Developer", "Ayush Dubey"],
   authors: [{ name: "Ayush Dubey" }],
   creator: "Ayush Dubey",
+  verification: {
+  google: "BKQ9_4JhBrg5O4r1QWGJ9wKQg3U7YoytBkOEIRTrug4",
+},
   openGraph: {
     title: "Ayush Dubey | AI Engineer & Creative Developer",
     description: "Intelligent systems and thoughtful digital experiences by Ayush Dubey.",
