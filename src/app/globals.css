@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #07111b;
+  --foreground: #f4f7f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: #fdba74;
+  color: #07111b;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07111b;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #07111b;
+  border-radius: 999px;
+  background: #314253;
+}
+
+@layer components {
+  .section-shell {
+    @apply relative bg-[#07111b] py-24 md:py-36;
+  }
+
+  .section-inner {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-cyan-300/80;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-6 bg-orange-300/80;
+  }
+
+  .display-title {
+    font-size: clamp(4rem, 11vw, 9.5rem);
+    font-weight: 600;
+    line-height: 0.82;
+    letter-spacing: -0.075em;
+  }
+
+  .hero-description {
+    margin-top: clamp(2rem, 5vh, 4rem);
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  }
+
+  .scene-title {
+    font-size: clamp(2.75rem, 6vw, 6.5rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+    color: white;
+  }
+
+  .ai-scene-title {
+    font-size: clamp(2.5rem, 5.2vw, 5.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.055em;
+  }
+
+  .section-title {
+    font-size: clamp(2.8rem, 6vw, 6rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    color: white;
+  }
+
+  .nav-link {
+    @apply relative py-2 text-xs text-white/55 transition-colors hover:text-white;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-orange-300 transition-transform duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply scale-x-100;
+  }
+
+  .project-card {
+    @apply relative min-h-[460px] overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.025] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 md:p-9;
+  }
+
+  .tech-pill {
+    @apply rounded-full border border-white/10 px-3 py-1.5 font-mono text-[10px] text-white/45;
+  }
+
+  .education-card {
+    @apply rounded-[2rem] border border-white/10 bg-white/[0.025] p-7 transition-colors hover:border-white/20 md:p-9;
+  }
+
+  .social-link {
+    @apply flex items-center gap-2 transition-colors hover:text-white;
+  }
+
+  .achievement-stage {
+    @apply relative min-h-[640px] overflow-hidden rounded-[2.25rem] border border-white/10 bg-white/[0.025] py-10 shadow-2xl shadow-black/30 md:py-12;
+  }
+
+  .achievement-stage::before {
+    content: "";
+    @apply absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(34,211,238,.16),transparent_35%),radial-gradient(circle_at_78%_76%,rgba(251,146,60,.16),transparent_36%)] opacity-90;
+  }
+
+  .achievement-track {
+    @apply relative z-10 flex w-max gap-6;
+    animation: achievementSlideMarquee 26s linear infinite;
+  }
+
+  .achievement-stage:hover .achievement-track {
+    animation-play-state: paused;
+  }
+
+  .achievement-slide {
+    @apply w-[min(78vw,440px)] shrink-0 rounded-[2rem] border border-white/15 bg-[#07111b]/80 p-5 shadow-2xl shadow-black/50 backdrop-blur-xl md:w-[520px] md:p-6;
+    animation: achievementFloat 5.8s ease-in-out infinite;
+  }
+
+  .achievement-slide:nth-child(2n) {
+    animation-delay: -2.6s;
+  }
+
+  .achievement-slide-top {
+    @apply mb-5 flex items-start justify-between gap-5;
+  }
+
+  .achievement-document {
+    @apply h-[360px] overflow-hidden rounded-[1.35rem] border border-white/10 bg-white md:h-[430px];
+  }
+}
+
+@keyframes achievementSlideMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes achievementFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(1deg);
+  }
+}
+
+@media (max-height: 760px) and (min-width: 768px) {
+  .display-title {
+    font-size: clamp(4rem, 9.5vw, 7.5rem);
+    line-height: 0.84;
+  }
+
+  .hero-description {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
