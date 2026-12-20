@@ -4,8 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Download } from "lucide-react";
 export default function ScrollyHero() {
   return <section id="home" className="scroll-hero cinematic-hero" aria-label="Ayush Dubey, AI engineer">
     <div className="scroll-hero-sticky">
-      <Image className="scroll-poster" src="/images/hero-video-poster.webp" alt="" fill priority sizes="100vw" />
-      <video className="intro-video" src="/hero-intro.mp4" poster="/images/hero-video-poster.webp" autoPlay muted loop playsInline controls={false} preload="auto" aria-hidden="true" />
+      <video className="intro-video" src="/hero-intro.mp4" poster="/images/hero-video-poster.webp" autoPlay muted loop playsInline controls={false} preload="metadata" aria-hidden="true" />
       <div className="scroll-shade" />
       <div className="scroll-hero-content section-inner">
         <div className="scroll-identity"><Image className="scroll-avatar" src="/images/ayush-dubey-profile.jpeg" alt="" width={651} height={752} priority sizes="40px"/><p className="eyebrow">AI engineering · Research · Mumbai, India</p></div>
