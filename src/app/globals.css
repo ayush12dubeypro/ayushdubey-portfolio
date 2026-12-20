@@ -188,3 +188,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .cinematic-hero .workflow-step{position:relative}
 .cinematic-hero .workflow-step:not(:last-child)::after{position:absolute;top:13px;left:calc(50% + 15px);width:calc(100% - 30px);height:1px;background:linear-gradient(90deg,rgba(125,211,252,.72),rgba(125,211,252,.24));content:""}
 @media(max-width:700px){.cinematic-hero .workflow-step::after{display:none}}
+/* Continuous workflow motion: a light pulse travels between the stages. */
+.cinematic-hero .workflow-step .architecture-node{animation:workflowNodeGlow 1.8s ease-in-out infinite}
+.cinematic-hero .workflow-step:nth-child(2) .architecture-node{animation-delay:.45s}
+.cinematic-hero .workflow-step:nth-child(3) .architecture-node{animation-delay:.9s}
+.cinematic-hero .workflow-step:nth-child(4) .architecture-node{animation-delay:1.35s}
+.cinematic-hero .workflow-step:not(:last-child)::after{background:linear-gradient(90deg,rgba(125,211,252,.2),rgba(125,211,252,.62),rgba(125,211,252,.2));background-size:200% 100%;animation:workflowLineGlow 2.2s linear infinite}
+.cinematic-hero .workflow-step:not(:last-child)::before{position:absolute;z-index:1;top:11px;left:calc(50% + 15px);right:calc(50% + 15px);height:5px;background-image:radial-gradient(circle,#d9f6ff 0 2px,rgba(125,211,252,.35) 2.5px,transparent 3px);background-repeat:no-repeat;background-size:6px 6px;background-position:0 center;filter:drop-shadow(0 0 4px #7dd3fc);content:"";animation:workflowTravel 1.8s linear infinite}
+@keyframes workflowTravel{to{background-position:100% center}}
+@keyframes workflowLineGlow{to{background-position:200% center}}
+@keyframes workflowNodeGlow{0%,100%{box-shadow:0 0 5px rgba(125,211,252,.08);background:rgba(14,42,58,.65)}50%{box-shadow:0 0 18px rgba(125,211,252,.48);background:rgba(51,139,176,.42)}}
+@media(max-width:700px){.cinematic-hero .workflow-step::before,.cinematic-hero .workflow-step::after{display:none}}
+@media(prefers-reduced-motion:reduce){.cinematic-hero .workflow-step .architecture-node,.cinematic-hero .workflow-step::before,.cinematic-hero .workflow-step::after{animation:none!important}}
