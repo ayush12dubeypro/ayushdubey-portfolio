@@ -53,6 +53,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media(max-width:700px){.system-plate{bottom:2px}}
 @media(max-width:420px){.system-plate{bottom:0}}
 
+/* Final mobile overrides: keep the introduction and workflow card readable. */
+@media(max-width:700px){
+  .scroll-hero-content{top:84px;transform:translateX(-50%)}
+  .scroll-hero-content h1{margin:16px 0 12px;font-size:clamp(63px,16vw,78px)}
+  .scroll-role{font-size:10px}
+  .scroll-intro{margin-top:8px;font-size:10px;line-height:1.55}
+  .scroll-passion{margin-top:6px}
+  .scroll-actions{margin-top:11px}
+  .scroll-socials{margin-top:10px}
+  .scroll-architecture{top:auto;right:18px;bottom:55px;width:calc(100% - 36px);padding:10px 12px}
+  .scroll-architecture h2{display:block;margin:8px 0;font-size:13px}
+  .architecture-flow{display:flex;width:100%;justify-content:space-between;gap:0;margin-top:8px}
+  .architecture-flow>div{display:grid;flex:1 1 0;grid-template-columns:1fr;justify-items:center;align-items:center;gap:4px;min-width:0}
+  .architecture-node{width:23px;height:23px;font-size:6px}
+  .architecture-flow small{font-size:5px;letter-spacing:0}
+  .architecture-flow>div>i{top:11px;left:calc(50% + 13px);width:calc(100% - 26px)}
+  .architecture-foot{margin-top:8px;padding-top:7px;font-size:6px}
+  .scroll-indicator{right:18px;bottom:17px;left:18px;justify-content:center;transform:none}
+}
+@media(max-width:420px){.scroll-hero-content{top:82px}.scroll-hero-content h1{font-size:66px}.scroll-actions .button{padding:10px 11px;font-size:8px}.scroll-architecture{right:18px;bottom:54px;width:calc(100% - 36px)}}
+
 /* Supplied silent cinematic introduction and progressive workflow reveal. */
 .intro-video{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .8s ease;pointer-events:none}
 .scroll-shade{z-index:3}
@@ -103,3 +124,63 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media(min-width:701px) and (max-width:900px){.system-plate{bottom:-88px}}
 @media(max-width:700px){.hero-copy{width:calc(100vw - 38px);max-width:calc(100vw - 38px);min-width:0}.hero-subtitle,.hero-description{width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}.hero-aside{position:relative;inset:auto;width:100%;min-width:0}.system-plate{bottom:0}}
 @media(max-width:420px){.system-plate{bottom:0}}
+/* Final verified responsive rules after the full hero stylesheet. */
+@media(max-width:700px){
+  .scroll-hero-content{top:84px;transform:translateX(-50%)}
+  .scroll-hero-content h1{margin:16px 0 12px;font-size:clamp(63px,16vw,78px)}
+  .scroll-role{font-size:10px}
+  .scroll-intro{margin-top:8px;font-size:10px;line-height:1.55}
+  .scroll-passion{margin-top:6px}
+  .scroll-actions{margin-top:11px}
+  .scroll-socials{margin-top:10px}
+  .scroll-architecture{top:auto;right:18px;bottom:55px;width:calc(100% - 36px);padding:10px 12px}
+  .scroll-architecture h2{display:block;margin:8px 0;font-size:13px}
+  .architecture-flow{display:flex;width:100%;justify-content:space-between;gap:0;margin-top:8px}
+  .architecture-flow>div{display:grid;flex:1 1 0;grid-template-columns:1fr;justify-items:center;align-items:center;gap:4px;min-width:0}
+  .architecture-node{width:23px;height:23px;font-size:6px}
+  .architecture-flow small{font-size:5px;letter-spacing:0}
+  .architecture-flow>div>i{top:11px;left:calc(50% + 13px);width:calc(100% - 26px)}
+  .architecture-foot{margin-top:8px;padding-top:7px;font-size:6px}
+  .scroll-indicator{right:18px;bottom:17px;left:18px;justify-content:center;transform:none}
+  .intro-playing .scroll-hero-content{opacity:1;pointer-events:none}
+  .intro-playing .scroll-architecture,.intro-playing .scroll-indicator{opacity:0;pointer-events:none}
+}
+@media(max-width:420px){.scroll-hero-content{top:82px}.scroll-hero-content h1{font-size:66px}.scroll-actions .button{padding:10px 11px;font-size:8px}.scroll-architecture{right:18px;bottom:54px;width:calc(100% - 36px)}}
+@media(max-width:700px){.architecture-flow{overflow:hidden}.architecture-flow>div{box-sizing:border-box;flex:0 0 25%;width:25%;max-width:25%}.architecture-foot{white-space:normal}}
+@media(max-width:700px){.scroll-architecture{left:18px;right:18px;width:auto!important;max-width:none}.architecture-flow>div{min-width:0!important}.architecture-flow small{font-size:4px}}
+@media(max-width:700px){.scroll-architecture{bottom:82px}.architecture-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;overflow:visible}.architecture-flow>div{display:flex;flex:initial;width:auto;max-width:none;min-width:0;flex-direction:row;justify-content:flex-start;gap:7px}.architecture-flow>div>i{display:none}.architecture-node{flex:none}.architecture-flow small{font-size:6px;letter-spacing:.06em}}
+/* Static cinematic hero: keep the supplied video in place and remove scroll sequencing. */
+.cinematic-hero{height:100svh;min-height:680px;overflow:clip}
+.cinematic-hero .scroll-hero-sticky{position:relative;top:auto;height:100svh;min-height:680px}
+.cinematic-hero .intro-video{z-index:1;opacity:1}
+.cinematic-hero .scroll-poster{z-index:0;opacity:1}
+.cinematic-hero .scroll-shade{z-index:2}
+.cinematic-hero .scroll-hero-content,.cinematic-hero .scroll-architecture,.cinematic-hero .scroll-indicator{z-index:3;opacity:1;transform:none}
+.cinematic-hero .scroll-hero-content{top:50%;left:max(24px,calc((100% - 1180px)/2));width:min(100% - 48px,1180px);transform:translateY(-50%)}
+.cinematic-hero .scroll-architecture{right:max(4.2vw,28px);bottom:16%;width:min(340px,29vw)}
+.cinematic-hero .scroll-indicator{z-index:4}
+.cinematic-hero .architecture-flow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cinematic-hero .workflow-step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0}
+.cinematic-hero .architecture-flow small{font:6px var(--font-geist-mono),monospace;letter-spacing:.06em;color:#9bb2bf}
+.cinematic-hero .architecture-node-active{border-color:#7dd3fc;background:rgba(51,139,176,.3);box-shadow:0 0 16px rgba(125,211,252,.18)}
+@media(max-width:900px) and (min-width:701px){.cinematic-hero .scroll-architecture{right:25px;bottom:12%;width:300px}.cinematic-hero .scroll-hero-content{left:24px}}
+@media(max-width:700px){
+  .cinematic-hero{height:auto;min-height:100svh;overflow:visible}
+  .cinematic-hero .scroll-hero-sticky{height:auto;min-height:100svh;padding:92px 0 58px;overflow:hidden}
+  .cinematic-hero .scroll-hero-content{position:relative;top:auto;left:auto;width:calc(100% - 38px);margin:0 auto;transform:none}
+  .cinematic-hero .scroll-hero-content h1{margin:18px 0 13px;font-size:clamp(68px,17vw,86px);line-height:.9}
+  .cinematic-hero .scroll-role{font-size:10px;line-height:1.6}
+  .cinematic-hero .scroll-intro{margin-top:9px;font-size:10px;line-height:1.65}
+  .cinematic-hero .scroll-passion{margin-top:8px;font-size:10px}
+  .cinematic-hero .scroll-actions{gap:8px;margin-top:14px}
+  .cinematic-hero .scroll-actions .button{min-height:40px;padding:10px 12px;font-size:9px}
+  .cinematic-hero .scroll-socials{gap:19px;margin-top:13px}
+  .cinematic-hero .scroll-architecture{position:relative;top:auto;right:auto;bottom:auto;left:auto;width:calc(100% - 38px);max-width:440px;margin:24px auto 0;padding:13px 14px}
+  .cinematic-hero .scroll-architecture h2{display:block;margin:11px 0;font-size:16px}
+  .cinematic-hero .architecture-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+  .cinematic-hero .workflow-step{flex-direction:row;justify-content:flex-start;gap:8px}
+  .cinematic-hero .architecture-flow small{font-size:7px}
+  .cinematic-hero .architecture-foot{margin-top:12px;padding-top:9px;font-size:6px}
+  .cinematic-hero .scroll-indicator{position:relative;right:auto;bottom:auto;left:auto;justify-content:center;margin:22px auto 0;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.cinematic-hero .scroll-indicator-line:after{animation:none}}
