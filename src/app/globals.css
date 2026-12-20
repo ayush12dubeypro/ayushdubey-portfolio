@@ -184,3 +184,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .cinematic-hero .scroll-indicator{position:relative;right:auto;bottom:auto;left:auto;justify-content:center;margin:22px auto 0;transform:none}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-hero .scroll-indicator-line:after{animation:none}}
+/* Connect the four workflow nodes on wider layouts. */
+.cinematic-hero .workflow-step{position:relative}
+.cinematic-hero .workflow-step:not(:last-child)::after{position:absolute;top:13px;left:calc(50% + 15px);width:calc(100% - 30px);height:1px;background:linear-gradient(90deg,rgba(125,211,252,.72),rgba(125,211,252,.24));content:""}
+@media(max-width:700px){.cinematic-hero .workflow-step::after{display:none}}
