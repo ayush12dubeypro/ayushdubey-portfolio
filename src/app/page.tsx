@@ -1,257 +1,53 @@
-"use client";
-
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  BookOpen,
-  BriefcaseBusiness,
-  Download,
-  Mail,
-} from "lucide-react";
-import ScrollyCanvas from "@/components/ScrollyCanvas";
-import Projects from "@/components/Projects";
-import Achievements from "@/components/Achievements";
-import { GithubIcon, LinkedinIcon } from "@/components/Icons";
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Download, GraduationCap, Mail } from "lucide-react";
 
 const skills = [
-  {
-    label: "Intelligence",
-    value: "LLMs, RAG, NLP, deep learning, LangChain, LlamaIndex",
-  },
-  {
-    label: "Engineering",
-    value: "Python, Java, C++, JavaScript, SQL, FastAPI",
-  },
-  {
-    label: "Data",
-    value: "FAISS, ChromaDB, MongoDB, MySQL, Snowflake, Azure",
-  },
+  ["Programming", "Python · SQL · Java · C · C++"],
+  ["AI & machine learning", "Machine learning · Deep learning · NLP · LLMs · TensorFlow · Keras · NumPy · Pandas · Scikit-learn"],
+  ["Generative & agentic AI", "LangChain · LangGraph · LlamaIndex · RAG · Agentic AI · Hugging Face Transformers"],
+  ["Backend & infrastructure", "FastAPI · REST APIs · Docker · Portkey · AWS · Git · GitHub · VS Code"],
+  ["Evaluation & observability", "RAGAS · LangSmith · NeMo Guardrails · Jina AI · Pydantic Logfire"],
+  ["Databases & analytics", "MySQL · PostgreSQL · MongoDB · Redis · FAISS · ChromaDB · Qdrant · Power BI · Tableau · Looker Studio · Power Query · DAX"],
+];
+
+const projects = [
+  { number: "01", title: "Enterprise Agentic RAG Platform", type: "AI engineering · Retrieval systems", problem: "Ground answers in large document collections while separating useful technical sources from irrelevant or noisy content.", details: ["LangGraph coordinates planning, retrieval and response with conversation memory.", "Qdrant search and Jina reranking sit behind a FastAPI service; NeMo Guardrails and Portkey support safety and model routing.", "Includes a six-metric RAGAS evaluation suite plus LangSmith and Pydantic Logfire observability."], stack: "Python · FastAPI · LangGraph · Qdrant · Jina AI · RAGAS · Docker", href: "https://github.com/ayush12dubeypro/Production-Grade-Advanced-Rag", link: "View source" },
+  { number: "02", title: "TRAVELEASE · Travel safety assistant", type: "Applied AI · Research", problem: "Explore how itinerary planning and risk awareness can support safer travel.", details: ["Travel planning and recommendations with safety analysis.", "Project materials describe location-aware monitoring, anomaly detection and emergency SOS workflows.", "The paper is published in IJARIIE. Its abstract reports a 68% reduction in response times in field trials; this is the paper’s reported result, not an independently validated benchmark."], stack: "AI · Machine learning · Travel safety · Risk monitoring", href: "https://ijariie.com/manuscript/28877", link: "Read publication" },
+  { number: "03", title: "Campus AI Chatbot", type: "Conversational AI · RAG", problem: "Help students find answers to campus questions about schedules, facilities and services.", details: ["LLM and retrieval-based question answering.", "LangChain and a vector database provide contextual query handling.", "The current resume describes the project; a dedicated repository or live demo was not supplied."], stack: "LLMs · LangChain · RAG · Vector search", href: "https://github.com/ayush12dubeypro", link: "GitHub profile" },
+  { number: "04", title: "Online Course Analysis Dashboard", type: "Analytics · Business intelligence", problem: "Explore course demand and learner preferences through an interactive dashboard.", details: ["Category, language, skill and course popularity analysis.", "KPI views and dynamic filtering for visual exploration.", "Built with Power BI, DAX and Power Query; no public demo link was supplied."], stack: "Power BI · DAX · Power Query · Data analytics", href: "https://github.com/ayush12dubeypro", link: "GitHub profile" },
 ];
 
 const experience = [
-  {
-    company: "Zeex.ai",
-    role: "Business Development Intern",
-    duration: "6 months",
-    detail:
-      "Led strategic market research, developer-focused lead generation, and engineering-oriented client communication.",
-  },
-  {
-    company: "Coding Arena",
-    role: "Machine Learning Intern",
-    duration: "2 months",
-    detail:
-      "Designed machine-learning curriculum, mentored engineering students, and built practical model integration setups.",
-  },
-  {
-    company: "BEST Undertaking",
-    role: "Engineering Intern",
-    duration: "1.5 months",
-    detail:
-      "Studied power-distribution networks, SCADA tracking operations, and renewable hybrid systems.",
-  },
+  ["IBM SkillsBuild", "Data Analytics with AI Academic Internship", "Aug–Sep 2026", "Academic internship program in data analytics and AI. Dates are listed as supplied; completion documentation was not included in this repository."],
+  ["Zeex.ai", "Business Development Intern", "Feb–Jun 2026", "Supported market research, lead generation and product positioning."],
+  ["Coding Arena", "Machine Learning Intern", "Sep–Oct 2025", "Contributed to machine-learning learning materials and student mentoring."],
+  ["BEST Undertaking", "Engineering Intern", "Jun–Jul 2023", "Exposure to SCADA, power distribution and network planning."],
 ];
 
-const reveal = {
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.75 },
-};
+const achievements = ["Top 60 nationwide · Quasar 4.0 National Hackathon", "Infotact Data Science & ML Assessment · 71.3%, rank 137", "IBM SkillsBuild · Data Analytics with AI internship", "UK–India Advanced AI Bootcamp", "Full Stack Data & AI Bootcamp", "PostgreSQL Bootcamp", "AICTE AI Pre-Summit"];
+
+function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
+  return <div className="section-heading"><p className="eyebrow">{eyebrow}</p><h2 className="section-title">{title}</h2>{description && <p className="section-description">{description}</p>}</div>;
+}
 
 export default function Home() {
-  return (
-    <main>
-      <ScrollyCanvas />
+  return <main id="home">
+    <section className="hero section-inner" aria-labelledby="hero-title">
+      <div className="hero-copy"><p className="eyebrow">AI engineering · Research · Mumbai, India</p><h1 id="hero-title">Ayush<br /><span>Dubey.</span></h1><p className="hero-subtitle">AI Engineer · Building Intelligent Systems · Research Enthusiast</p><p className="hero-description">I’m a final-year B.Tech student in Artificial Intelligence and Data Science at Thakur College of Engineering and Technology, University of Mumbai (Class of 2027). I build intelligent systems with machine learning, LLMs, retrieval and agentic workflows.</p><div className="hero-actions"><a className="button button-primary" href="#work">Explore selected work <ArrowDown size={16} /></a><a className="button button-secondary" href="/Ayush_Dubey_Resume.pdf" download>Download resume <Download size={16} /></a></div><div className="hero-links"><a href="https://github.com/ayush12dubeypro" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a><a href="https://www.linkedin.com/in/ayush-dubey-4360ab289" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a><a href="mailto:ayushaids@gmail.com"><Mail size={16} /> Email</a></div></div>
+      <aside className="hero-aside" aria-label="Focus areas"><span className="orbit orbit-one"/><span className="orbit orbit-two"/><div className="hero-mark">AD<span>AI / ML</span></div><div className="hero-note"><span className="status-dot"/> Building and researching at the intersection of AI and useful products</div></aside>
+    </section>
 
-      <section id="about" className="section-shell">
-        <div className="section-inner">
-          <div className="grid gap-16 lg:grid-cols-12">
-            <motion.div {...reveal} className="lg:col-span-7">
-              <p className="eyebrow mb-5">About · Based in Mumbai</p>
-              <h2 className="section-title max-w-3xl">
-                Making advanced technology feel clear, useful, and human.
-              </h2>
-              <div className="mt-8 max-w-2xl space-y-5 text-base leading-8 text-white/55">
-                <p>
-                  I&apos;m Ayush Dubey, an Artificial Intelligence and Data
-                  Science engineer focused on building end-to-end intelligent
-                  products.
-                </p>
-                <p>
-                  My work moves from neural systems and retrieval pipelines to
-                  the interface in front of them. I care equally about model
-                  quality, software architecture, and the moment a person
-                  actually uses the product.
-                </p>
-              </div>
-              <a
-                href="/Ayush_Dubey_Resume.pdf"
-                download
-                className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-[#07111b] transition-transform hover:-translate-y-0.5"
-              >
-                Download resume
-                <Download className="h-4 w-4" />
-              </a>
-            </motion.div>
+    <section id="about" className="section-shell"><div className="section-inner about-grid"><div><SectionHeading eyebrow="About · Current focus" title="From model ideas to useful systems."/><p className="section-description">I’m interested in AI engineering, machine learning, generative and agentic AI, retrieval-augmented generation, neuro-AI research and production-minded software. I care about sound evaluation, clear architecture and building systems people can use.</p></div><div className="education-summary"><p className="eyebrow">Education</p><article><GraduationCap/><div><h3>B.Tech · Artificial Intelligence & Data Science</h3><p>Thakur College of Engineering and Technology · University of Mumbai</p><span>2024–2027 · Final-year student</span></div></article><article><BookOpen/><div><h3>Diploma · Electrical Engineering</h3><p>Veermata Jijabai Technological Institute (VJTI), Mumbai</p><span>2021–2024 · 91.05%</span></div></article></div></div></section>
 
-            <motion.div
-              {...reveal}
-              transition={{ duration: 0.75, delay: 0.1 }}
-              className="lg:col-span-5 lg:pt-10"
-            >
-              <p className="mb-7 font-mono text-[10px] uppercase tracking-[0.25em] text-white/35">
-                Capabilities
-              </p>
-              <div className="divide-y divide-white/10 border-y border-white/10">
-                {skills.map((skill, index) => (
-                  <div key={skill.label} className="grid grid-cols-[40px_1fr] gap-4 py-6">
-                    <span className="font-mono text-xs text-orange-300">
-                      0{index + 1}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-medium text-white">
-                        {skill.label}
-                      </h3>
-                      <p className="mt-2 text-sm leading-6 text-white/45">
-                        {skill.value}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+    <section id="work" className="section-shell"><div className="section-inner"><SectionHeading eyebrow="Selected projects · Applied AI" title="Systems built around real problems." description="A closer look at the architecture and capabilities behind selected work. Claims and outcomes are described with their source and scope."/><div className="project-grid">{projects.map((project) => <article key={project.number} className="project-card"><div className="project-top"><span className="project-number">/{project.number}</span><span className="project-type">{project.type}</span></div><h3>{project.title}</h3><p className="project-problem">{project.problem}</p><ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul><p className="project-stack">{project.stack}</p><a className="text-link" href={project.href} target="_blank" rel="noreferrer">{project.link} <ArrowUpRight size={15}/></a></article>)}</div></div></section>
 
-      <Projects />
+    <section id="research" className="section-shell"><div className="section-inner"><SectionHeading eyebrow="Research & publications" title="Research, presentations and posters." description="Publication and event types are separated so the record is clear."/><div className="research-grid"><article className="research-card"><span className="research-kind">Journal publication</span><h3>TRAVELEASE: An Intelligent Travel Security and Risk Monitoring System</h3><p>International Journal of Advance Research and Innovative Ideas in Education (IJARIIE) · Volume 12, Issue 5 (2026) · Paper ID 28899 · ISSN(O): 2395-4396</p><a className="text-link" href="https://ijariie.com/manuscript/28877" target="_blank" rel="noreferrer">View publication and paper <ArrowUpRight size={15}/></a></article><article className="research-card"><span className="research-kind">Research presentation · Conference</span><h3>IC-ICN 2026</h3><p>Research presentation listed in the supplied resume. Conference certificate or presentation record was not present in the repository.</p><span className="evidence-note">Evidence link to be added when available</span></article><article className="research-card"><span className="research-kind">Poster presentation</span><h3>IIT Bombay TechConnect 2025</h3><p>Poster participation listed in the supplied resume. Poster file or event certificate was not present in the repository.</p><span className="evidence-note">Evidence link to be added when available</span></article></div></div></section>
 
-      <Achievements />
+    <section id="skills" className="section-shell"><div className="section-inner"><SectionHeading eyebrow="Technical toolkit" title="Skills, organized by practice."/><div className="skills-grid">{skills.map(([category, items], i) => <article className="skill-card" key={category}><span className="skill-index">0{i + 1}</span><h3>{category}</h3><p>{items}</p></article>)}</div></div></section>
 
-      <section id="experience" className="section-shell border-t border-white/10">
-        <div className="section-inner">
-          <motion.div {...reveal}>
-            <p className="eyebrow mb-5">Journey · Learning by building</p>
-            <h2 className="section-title">A technical path with range.</h2>
-          </motion.div>
+    <section id="experience" className="section-shell"><div className="section-inner"><SectionHeading eyebrow="Experience · Education" title="Learning through varied work."/><div className="experience-layout"><div className="timeline"><div className="subheading"><BriefcaseBusiness size={17}/><h3>Experience</h3></div>{experience.map(([company, role, date, detail]) => <article className="experience-item" key={company}><div><p className="experience-company">{company}</p><h4>{role}</h4></div><span className="experience-date">{date}</span><p className="experience-detail">{detail}</p></article>)}</div><div className="education-panel"><div className="subheading"><GraduationCap size={18}/><h3>Education</h3></div><article className="education-card"><span>B.Tech · 2024–2027</span><h4>Artificial Intelligence & Data Science</h4><p>Thakur College of Engineering and Technology, University of Mumbai</p><small>Final-year student · expected 2027</small></article><article className="education-card"><span>Diploma · 2021–2024</span><h4>Electrical Engineering</h4><p>Veermata Jijabai Technological Institute (VJTI), Mumbai</p><small>Score: 91.05%</small></article></div></div></div></section>
 
-          <div className="mt-16 grid gap-16 lg:grid-cols-2">
-            <div>
-              <div className="mb-8 flex items-center gap-3">
-                <BriefcaseBusiness className="h-4 w-4 text-orange-300" />
-                <h3 className="text-sm font-medium uppercase tracking-[0.16em] text-white/60">
-                  Experience
-                </h3>
-              </div>
-              <div className="divide-y divide-white/10 border-t border-white/10">
-                {experience.map((item, index) => (
-                  <motion.article
-                    key={item.company}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.55, delay: index * 0.08 }}
-                    className="py-7"
-                  >
-                    <div className="flex items-start justify-between gap-5">
-                      <div>
-                        <p className="text-xs text-cyan-300/80">{item.company}</p>
-                        <h4 className="mt-2 text-lg font-medium text-white">
-                          {item.role}
-                        </h4>
-                      </div>
-                      <span className="whitespace-nowrap font-mono text-[10px] uppercase text-white/30">
-                        {item.duration}
-                      </span>
-                    </div>
-                    <p className="mt-4 max-w-xl text-sm leading-7 text-white/45">
-                      {item.detail}
-                    </p>
-                  </motion.article>
-                ))}
-              </div>
-            </div>
+    <section id="achievements" className="section-shell"><div className="section-inner"><SectionHeading eyebrow="Recognition & certificates" title="Selected milestones." description="Items below are listed in the supplied resume. The repository includes one achievement PDF bundle, but it does not identify individual certificates by name."/><div className="achievement-layout"><ul className="achievement-list">{achievements.map((item, i) => <li key={item}><span>0{i + 1}</span>{item}</li>)}</ul><article className="evidence-card"><div className="evidence-preview"><span>AD</span><p>Achievement document</p><small>PDF · supplied repository file</small></div><div><h3>Achievement PDF</h3><p>Open the original document to inspect its contents. The file is linked once and is not presented as proof of any specific item above.</p><a className="button button-secondary" href="/Ayush_Dubey_Achievement.pdf" target="_blank" rel="noreferrer">Open original PDF <ArrowUpRight size={15}/></a></div></article></div></div></section>
 
-            <div>
-              <div className="mb-8 flex items-center gap-3">
-                <BookOpen className="h-4 w-4 text-cyan-300" />
-                <h3 className="text-sm font-medium uppercase tracking-[0.16em] text-white/60">
-                  Education
-                </h3>
-              </div>
-              <div className="space-y-4">
-                <article className="education-card">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-orange-300">
-                    Bachelor of Technology
-                  </span>
-                  <h4 className="mt-4 text-2xl font-medium text-white">
-                    Artificial Intelligence & Data Science
-                  </h4>
-                  <p className="mt-3 text-sm text-white/45">
-                    Thakur College of Engineering, University of Mumbai
-                  </p>
-                </article>
-                <article className="education-card">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300">
-                    Diploma · 91.05%
-                  </span>
-                  <h4 className="mt-4 text-2xl font-medium text-white">
-                    Electrical Engineering
-                  </h4>
-                  <p className="mt-3 text-sm text-white/45">
-                    Veermata Jijabai Technological Institute, Mumbai
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="relative overflow-hidden border-t border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(34,211,238,.12),transparent_32%),radial-gradient(circle_at_80%_50%,rgba(251,146,60,.12),transparent_32%)]" />
-        <div className="section-inner relative py-28 text-center md:py-40">
-          <motion.div {...reveal}>
-            <p className="eyebrow mb-6 justify-center">Available for meaningful work</p>
-            <h2 className="mx-auto max-w-4xl text-5xl font-semibold leading-[0.94] tracking-[-0.06em] text-white md:text-8xl">
-              Let&apos;s build what&apos;s next.
-            </h2>
-            <a
-              href="mailto:ayushaids@gmail.com"
-              className="mx-auto mt-10 inline-flex items-center gap-3 rounded-full bg-orange-300 px-6 py-3.5 text-sm font-medium text-[#07111b] transition-transform hover:-translate-y-1"
-            >
-              Start a conversation
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </motion.div>
-
-          <footer className="mt-24 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 text-xs text-white/35 md:flex-row">
-            <p>© {new Date().getFullYear()} Ayush Dubey</p>
-            <div className="flex items-center gap-6">
-              <a href="mailto:ayushaids@gmail.com" className="social-link">
-                <Mail className="h-3.5 w-3.5" /> Email
-              </a>
-              <a
-                href="https://github.com/ayush12dubeypro"
-                target="_blank"
-                rel="noreferrer"
-                className="social-link"
-              >
-                <GithubIcon className="h-3.5 w-3.5" /> GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/ayush-dubey-4360ab289"
-                target="_blank"
-                rel="noreferrer"
-                className="social-link"
-              >
-                <LinkedinIcon className="h-3.5 w-3.5" /> LinkedIn
-              </a>
-            </div>
-          </footer>
-        </div>
-      </section>
-    </main>
-  );
+    <section id="contact" className="contact-section"><div className="section-inner contact-inner"><p className="eyebrow">Contact · Mumbai, India</p><h2>Let’s build something<br/><span>thoughtful.</span></h2><p>Open to conversations about AI engineering, research and collaborative projects.</p><a className="button button-primary" href="mailto:ayushaids@gmail.com">Get in touch <ArrowRight size={16}/></a><footer><span>© {new Date().getFullYear()} Ayush Dubey</span><div><a href="https://github.com/ayush12dubeypro" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ayush-dubey-4360ab289" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:ayushaids@gmail.com">Email</a><a href="/">Portfolio home</a></div></footer></div></section>
+  </main>;
 }
